@@ -187,12 +187,12 @@ export function DictionaryView({
         <div
           className="card"
           style={{
-            borderColor: '#fecdd3',
+            borderColor: 'var(--accent-red-border)',
             background: 'var(--accent-red-soft)',
             display: 'flex',
             alignItems: 'center',
             gap: '0.7rem',
-            color: '#9f1239'
+            color: 'var(--accent-red-text)'
           }}
         >
           <AlertTriangle size={20} />

@@ -203,7 +203,7 @@ export function VocabView({
       </div>
 
       {/* Live API Fresh Word Pack Generator */}
-      <div className="card" style={{ padding: '0.95rem 1.1rem', display: 'flex', flexDirection: 'column', gap: '0.65rem', background: 'linear-gradient(90deg, #eff6ff 0%, #ffffff 100%)', borderColor: '#bfdbfe' }}>
+      <div className="card" style={{ padding: '0.95rem 1.1rem', display: 'flex', flexDirection: 'column', gap: '0.65rem', background: 'var(--live-banner-bg)', borderColor: 'var(--primary-border)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
           <div>
             <strong style={{ fontSize: '0.94rem', color: 'var(--primary)' }}>
@@ -385,8 +385,8 @@ export function VocabView({
                     </p>
                   </div>
 
-                  <div style={{ background: 'var(--warning-soft)', border: '1px solid #fde68a', padding: '0.7rem 0.9rem', borderRadius: '10px', fontSize: '0.88rem' }}>
-                    <strong style={{ color: '#92400e' }}>American Accent &amp; Usage Note: </strong>
+                  <div style={{ background: 'var(--warning-soft)', border: '1px solid var(--warning-border)', padding: '0.7rem 0.9rem', borderRadius: '10px', fontSize: '0.88rem' }}>
+                    <strong style={{ color: 'var(--warning-text)' }}>American Accent &amp; Usage Note: </strong>
                     {currentCard.americanUsageNote}
                   </div>
 
@@ -501,9 +501,9 @@ export function VocabView({
               let style: React.CSSProperties = { justifyContent: 'flex-start', textAlign: 'left', padding: '0.85rem 1rem' };
               if (quizChoice) {
                 if (isCorrect) {
-                  style = { ...style, background: 'var(--success-soft)', borderColor: 'var(--success)', color: '#065f46' };
+                  style = { ...style, background: 'var(--success-soft)', borderColor: 'var(--success)', color: 'var(--success-text)' };
                 } else if (isPicked) {
-                  style = { ...style, background: 'var(--accent-red-soft)', borderColor: 'var(--accent-red)', color: '#9f1239' };
+                  style = { ...style, background: 'var(--accent-red-soft)', borderColor: 'var(--accent-red)', color: 'var(--accent-red-text)' };
                 }
               }
               return (

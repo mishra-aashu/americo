@@ -250,12 +250,13 @@ export function PracticeView({
       const rms = Math.sqrt(sumSquares / bufferLength);
       rmsSamplesRef.current.push(rms);
 
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = isDark ? '#1e293b' : '#f8fafc';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = rms > 0.04 ? '#1d4ed8' : '#94a3b8';
+      ctx.strokeStyle = rms > 0.04 ? (isDark ? '#60a5fa' : '#1d4ed8') : '#94a3b8';
       ctx.beginPath();
 
       const sliceWidth = canvas.width / bufferLength;
@@ -606,7 +607,7 @@ export function PracticeView({
 
           {/* Live Waveform Canvas */}
           {(recording || recordedUrl) && (
-            <div style={{ border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden', background: '#f8fafc' }}>
+            <div style={{ border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden', background: 'var(--surface-subtle)' }}>
               <div style={{ padding: '0.4rem 0.75rem', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem', color: 'var(--text-soft)' }}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600 }}>
                   <Activity size={14} color={recording ? 'var(--accent-red)' : 'var(--primary)'} />
@@ -629,21 +630,21 @@ export function PracticeView({
           )}
 
           {micError && (
-            <div style={{ background: 'var(--accent-red-soft)', color: '#9f1239', padding: '0.75rem', borderRadius: '10px', fontSize: '0.86rem', display: 'flex', gap: '0.5rem' }}>
+            <div style={{ background: 'var(--accent-red-soft)', color: 'var(--accent-red-text)', padding: '0.75rem', borderRadius: '10px', fontSize: '0.86rem', display: 'flex', gap: '0.5rem' }}>
               <AlertCircle size={17} style={{ flexShrink: 0 }} />
               <span>{micError}</span>
             </div>
           )}
 
           {!speechSupported && (
-            <div style={{ background: 'var(--warning-soft)', border: '1px solid #fde68a', padding: '0.75rem 0.9rem', borderRadius: '10px', fontSize: '0.83rem', color: '#92400e' }}>
+            <div style={{ background: 'var(--warning-soft)', border: '1px solid var(--warning-border)', padding: '0.75rem 0.9rem', borderRadius: '10px', fontSize: '0.83rem', color: 'var(--warning-text)' }}>
               Live word-by-word US speech matching uses Chrome/Edge&apos;s built-in <code>en-US</code> SpeechRecognition API. Your mic recorder, waveform, and playback comparison still work in this browser!
             </div>
           )}
 
           {/* EVALUATION RESULTS CARD */}
           {evaluation && (
-            <div style={{ border: '1px solid var(--border)', borderRadius: '14px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.9rem', background: '#fafcff' }}>
+            <div style={{ border: '1px solid var(--border)', borderRadius: '14px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.9rem', background: 'var(--surface-elevated)' }}>
               {/* Overall Score & Verdict */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.8rem', flexWrap: 'wrap' }}>
                 <div>
@@ -723,14 +724,14 @@ export function PracticeView({
                       w.status === 'matched'
                         ? 'var(--success)'
                         : w.status === 'close'
-                          ? '#f59e0b'
+                          ? 'var(--warning)'
                           : 'var(--accent-red)';
                     const color =
                       w.status === 'matched'
-                        ? '#065f46'
+                        ? 'var(--success-text)'
                         : w.status === 'close'
-                          ? '#92400e'
-                          : '#9f1239';
+                          ? 'var(--warning-text)'
+                          : 'var(--accent-red-text)';
 
                     return (
                       <button
@@ -806,8 +807,8 @@ export function PracticeView({
 
               {/* Detected Accent Pitfalls */}
               {evaluation.detectedPitfalls.length > 0 && (
-                <div style={{ background: 'var(--warning-soft)', border: '1px solid #fde68a', borderRadius: '10px', padding: '0.75rem 0.9rem', fontSize: '0.84rem' }}>
-                  <strong style={{ color: '#92400e' }}>Specific Accent Alerts:</strong>
+                <div style={{ background: 'var(--warning-soft)', border: '1px solid var(--warning-border)', borderRadius: '10px', padding: '0.75rem 0.9rem', fontSize: '0.84rem' }}>
+                  <strong style={{ color: 'var(--warning-text)' }}>Specific Accent Alerts:</strong>
                   <ul style={{ margin: '0.3rem 0 0', paddingLeft: '1.15rem' }}>
                     {evaluation.detectedPitfalls.map((p, i) => (
                       <li key={i}>{p}</li>
