@@ -5,7 +5,9 @@ import {
   GraduationCap,
   LayoutDashboard,
   Mic,
+  Moon,
   Search,
+  Sun,
   Zap
 } from 'lucide-react';
 import { ACCENT_CURRICULUM } from './data/accentCurriculum';
@@ -38,6 +40,24 @@ export function App() {
   const [selectedUnitId, setSelectedUnitId] = useState<string>(ACCENT_CURRICULUM[0].id);
   const [dictInitialWord, setDictInitialWord] = useState<string>('comfortable');
   const [practicePhrase, setPracticePhrase] = useState<string | undefined>(undefined);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      const saved = localStorage.getItem('americo_theme_v1');
+      if (saved === 'light' || saved === 'dark') return saved;
+      return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('americo_theme_v1', theme);
+    } catch {
+      // Ignore storage error
+    }
+  }, [theme]);
 
   const allVocab = getAllVocab(customVocab);
 
@@ -198,6 +218,15 @@ export function App() {
             <div className="stat-chip xp" title="Total XP earned">
               <Zap size={14} /> {stats.xp} XP
             </div>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            </button>
           </div>
         </div>
       </header>

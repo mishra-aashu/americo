@@ -1,7 +1,9 @@
 :root {
   --bg: #f6f8fc;
   --surface: #ffffff;
+  --surface-elevated: #fafcff;
   --surface-subtle: #f1f5f9;
+  --topbar-bg: rgba(255, 255, 255, 0.9);
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
   --text: #0f172a;
@@ -10,17 +12,58 @@
   --primary: #1d4ed8;
   --primary-hover: #1e40af;
   --primary-soft: #eff6ff;
+  --primary-border: #bfdbfe;
   --accent-red: #e11d48;
   --accent-red-soft: #fff1f2;
+  --accent-red-border: #fecdd3;
+  --accent-red-text: #9f1239;
   --success: #059669;
   --success-soft: #ecfdf5;
+  --success-text: #065f46;
   --warning: #d97706;
   --warning-soft: #fffbeb;
+  --warning-border: #fde68a;
+  --warning-text: #92400e;
+  --flashcard-bg: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  --live-banner-bg: linear-gradient(90deg, #eff6ff 0%, #ffffff 100%);
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
   --radius-lg: 16px;
   --radius-md: 12px;
   --radius-sm: 8px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-elevated: #172033;
+  --surface-subtle: #1e293b;
+  --topbar-bg: rgba(17, 24, 39, 0.88);
+  --border: #263244;
+  --border-strong: #37475e;
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --text-soft: #94a3b8;
+  --primary: #60a5fa;
+  --primary-hover: #3b82f6;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --primary-border: rgba(96, 165, 250, 0.35);
+  --accent-red: #fb7185;
+  --accent-red-soft: rgba(244, 63, 94, 0.16);
+  --accent-red-border: rgba(251, 113, 133, 0.35);
+  --accent-red-text: #fda4af;
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --success-text: #6ee7b7;
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --warning-border: rgba(245, 158, 11, 0.35);
+  --warning-text: #fcd34d;
+  --flashcard-bg: linear-gradient(180deg, #111827 0%, #172033 100%);
+  --live-banner-bg: linear-gradient(90deg, rgba(59, 130, 246, 0.16) 0%, #111827 100%);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.45);
 }
 
 * {
@@ -60,6 +103,8 @@ button {
 
 input, select, textarea {
   font-family: inherit;
+  background-color: var(--surface);
+  color: var(--text);
 }
 
 .app-shell {
@@ -72,7 +117,7 @@ input, select, textarea {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--topbar-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -149,7 +194,7 @@ input, select, textarea {
 
 .nav-pill:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--surface-elevated);
 }
 
 .nav-pill.active {
@@ -177,15 +222,15 @@ input, select, textarea {
 }
 
 .stat-chip.streak {
-  color: #b45309;
+  color: var(--warning-text);
   background: var(--warning-soft);
-  border-color: #fde68a;
+  border-color: var(--warning-border);
 }
 
 .stat-chip.xp {
   color: var(--primary);
   background: var(--primary-soft);
-  border-color: #bfdbfe;
+  border-color: var(--primary-border);
 }
 
 .main-container {
@@ -240,20 +285,20 @@ input, select, textarea {
 }
 
 .btn-primary {
-  background: var(--primary);
+  background: #1d4ed8;
   color: #ffffff;
-  border-color: var(--primary);
+  border-color: #1d4ed8;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
-  border-color: var(--primary-hover);
+  background: #1e40af;
+  border-color: #1e40af;
 }
 
 .btn-success {
-  background: var(--success);
+  background: #059669;
   color: #ffffff;
-  border-color: var(--success);
+  border-color: #059669;
 }
 
 .btn-success:hover:not(:disabled) {
@@ -261,9 +306,9 @@ input, select, textarea {
 }
 
 .btn-danger {
-  background: var(--accent-red);
+  background: #e11d48;
   color: #ffffff;
-  border-color: var(--accent-red);
+  border-color: #e11d48;
 }
 
 .btn-sm {
@@ -289,12 +334,12 @@ input, select, textarea {
 
 .badge-green {
   background: var(--success-soft);
-  color: var(--success);
+  color: var(--success-text);
 }
 
 .badge-amber {
   background: var(--warning-soft);
-  color: #b45309;
+  color: var(--warning-text);
 }
 
 .badge-red {
@@ -370,7 +415,7 @@ input, select, textarea {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background: var(--flashcard-bg);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 1.75rem;

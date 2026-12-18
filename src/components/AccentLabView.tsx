@@ -161,7 +161,7 @@ export function AccentLabView({
             style={{
               marginTop: '1rem',
               background: 'var(--primary-soft)',
-              border: '1px solid #bfdbfe',
+              border: '1px solid var(--primary-border)',
               borderRadius: '12px',
               padding: '0.85rem 1rem',
               fontSize: '0.9rem'
@@ -200,7 +200,7 @@ export function AccentLabView({
             style={{
               marginTop: '0.9rem',
               background: 'var(--warning-soft)',
-              border: '1px solid #fde68a',
+              border: '1px solid var(--warning-border)',
               borderRadius: '12px',
               padding: '0.85rem 1rem',
               display: 'flex',
@@ -208,9 +208,9 @@ export function AccentLabView({
               alignItems: 'flex-start'
             }}
           >
-            <AlertCircle size={18} color="#b45309" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <AlertCircle size={18} color="var(--warning-text)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <div style={{ fontSize: '0.88rem' }}>
-              <strong style={{ color: '#92400e' }}>Watch-out Tip: </strong>
+              <strong style={{ color: 'var(--warning-text)' }}>Watch-out Tip: </strong>
               {unit.mouthMechanics.indianSpeakerTip}
             </div>
           </div>
@@ -396,9 +396,9 @@ export function AccentLabView({
                   let extraStyle: React.CSSProperties = {};
                   if (quizGuess) {
                     if (correct) {
-                      extraStyle = { background: 'var(--success-soft)', borderColor: 'var(--success)', color: '#065f46' };
+                      extraStyle = { background: 'var(--success-soft)', borderColor: 'var(--success)', color: 'var(--success-text)' };
                     } else if (picked) {
-                      extraStyle = { background: 'var(--accent-red-soft)', borderColor: 'var(--accent-red)', color: '#9f1239' };
+                      extraStyle = { background: 'var(--accent-red-soft)', borderColor: 'var(--accent-red)', color: 'var(--accent-red-text)' };
                     }
                   }
                   return (
