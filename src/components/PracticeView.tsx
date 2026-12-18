@@ -562,7 +562,7 @@ export function PracticeView({
           {matchedPreset && (
             <div style={{ background: 'var(--surface-subtle)', padding: '0.8rem', borderRadius: '12px', fontSize: '0.84rem' }}>
               <div style={{ fontWeight: 700, color: 'var(--primary)' }}>{matchedPreset.unitTitle}</div>
-              <div style={{ fontFamily: 'JetBrains Mono, monospace', marginTop: '0.25rem' }}>
+              <div style={{ fontFamily: 'IBM Plex Mono, monospace', marginTop: '0.25rem' }}>
                 Flow: {matchedPreset.connectedGuide}
               </div>
               <div style={{ color: 'var(--text-muted)', marginTop: '0.2rem' }}>
@@ -915,7 +915,7 @@ export function PracticeView({
                     <Volume2 size={14} color="var(--primary)" />
                   </div>
                   <strong style={{ fontSize: '0.92rem' }}>&ldquo;{d.phrase}&rdquo;</strong>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--primary)', fontFamily: 'JetBrains Mono, monospace' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--primary)', fontFamily: 'IBM Plex Mono, monospace' }}>
                     {d.connectedGuide}
                   </span>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{d.focus}</span>

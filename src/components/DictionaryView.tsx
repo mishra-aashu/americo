@@ -216,7 +216,7 @@ export function DictionaryView({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap', borderBottom: '1px solid var(--border)', paddingBottom: '1rem' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <h2 style={{ fontSize: '2rem', textTransform: 'lowercase' }}>{entry.word}</h2>
+                <h2 className="word-display" style={{ fontSize: '2.35rem', textTransform: 'lowercase' }}>{entry.word}</h2>
                 {result.bestIpa && <span className="ipa" style={{ fontSize: '1.02rem' }}>{result.bestIpa}</span>}
                 {result.usAudioUrl ? (
                   <span className="badge badge-green">Native US Audio Available</span>
@@ -250,7 +250,7 @@ export function DictionaryView({
                           fontSize: '0.8rem'
                         }}
                       >
-                        {p.text && <span style={{ fontFamily: 'JetBrains Mono, monospace' }}>{p.text}</span>}
+                        {p.text && <span style={{ fontFamily: 'IBM Plex Mono, monospace' }}>{p.text}</span>}
                         {p.audio && <AudioButton text={entry.word} audioUrl={p.audio} label={regionLabel} />}
                       </div>
                     );

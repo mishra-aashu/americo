@@ -237,13 +237,13 @@ export function VocabView({
               type="text"
               value={customTopic}
               onChange={(e) => setCustomTopic(e.target.value)}
-              placeholder="Or custom topic (e.g. travel, finance)..."
+              placeholder="Custom topic (travel, finance...)"
               style={{
                 padding: '0.42rem 0.7rem',
                 borderRadius: '8px',
                 border: '1px solid var(--border-strong)',
                 fontSize: '0.84rem',
-                minWidth: '210px'
+                minWidth: '235px'
               }}
             />
 
@@ -349,7 +349,7 @@ export function VocabView({
                     <span className="badge badge-blue">{currentCard.category}</span>
                     <span className="badge badge-slate">{currentCard.partOfSpeech}</span>
                   </div>
-                  <h2 style={{ fontSize: '2.1rem', lineHeight: 1.15 }}>{currentCard.word}</h2>
+                  <h2 className="word-display" style={{ fontSize: '2.5rem', lineHeight: 1.1 }}>{currentCard.word}</h2>
                   <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', marginTop: '0.5rem', flexWrap: 'wrap' }}>
                     <span className="ipa">{liveIpa || currentCard.ipa}</span>
                     {liveAudioUrl && <span className="badge badge-green">Dictionary US MP3</span>}

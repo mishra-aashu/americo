@@ -254,7 +254,7 @@ export function AccentLabView({
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                     <div>
-                      <strong style={{ fontSize: '1.1rem' }}>{ex.word}</strong>
+                      <strong className="word-display" style={{ fontSize: '1.28rem' }}>{ex.word}</strong>
                       <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', marginTop: '0.25rem', flexWrap: 'wrap' }}>
                         <span className="ipa">{ex.ipa}</span>
                         <span className="badge badge-amber">{ex.naturalRespelling}</span>
@@ -463,7 +463,7 @@ export function AccentLabView({
                     </button>
                   </div>
                 </div>
-                <div style={{ fontSize: '0.86rem', color: 'var(--primary)', fontFamily: 'JetBrains Mono, monospace' }}>
+                <div style={{ fontSize: '0.86rem', color: 'var(--primary)', fontFamily: 'IBM Plex Mono, monospace' }}>
                   Connected flow: {drill.connectedGuide}
                 </div>
                 <div style={{ fontSize: '0.83rem', color: 'var(--text-muted)' }}>

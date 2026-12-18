@@ -110,8 +110,8 @@ export function DashboardView({
             <div className="badge" style={{ background: 'rgba(255,255,255,0.16)', color: '#fff', marginBottom: '0.75rem' }}>
               <Sparkles size={13} /> General American (GenAm) Training Studio
             </div>
-            <h1 style={{ fontSize: '1.7rem', lineHeight: 1.2, marginBottom: '0.55rem' }}>
-              Build a crisp American accent & daily vocabulary from scratch.
+            <h1 className="word-display" style={{ fontSize: '1.85rem', lineHeight: 1.18, marginBottom: '0.55rem' }}>
+              Build a crisp American accent &amp; daily vocabulary from scratch.
             </h1>
             <p style={{ margin: 0, color: 'rgba(255,255,255,0.86)', fontSize: '0.95rem' }}>
               Step-by-step mouth mechanics, native US dictionary audio, spaced-repetition flashcards, and live voice shadowing in one workspace.
@@ -236,7 +236,7 @@ export function DashboardView({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
             <div>
               <span className="badge badge-blue">Live API &bull; Word of the Day</span>
-              <h2 style={{ fontSize: '1.35rem', marginTop: '0.4rem', textTransform: 'capitalize' }}>
+              <h2 className="word-display" style={{ fontSize: '1.6rem', marginTop: '0.4rem', textTransform: 'capitalize' }}>
                 {wotd?.entry.word || wotdWord || 'Loading...'}
               </h2>
             </div>
